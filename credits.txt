@@ -11,6 +11,7 @@ https://leeweir.github.io/snow-king-adventure/
 https://leeweir.github.io/lujiazui/compare/
 
 地理信息 © OpenStreetMap contributors
+小地图和全城地图根据项目中的道路、水系、建筑轮廓及瑞虹模型绘制。
 https://www.openstreetmap.org/copyright
 Geofabrik 上海摘录
 https://download.geofabrik.de/asia/china/shanghai/index.html

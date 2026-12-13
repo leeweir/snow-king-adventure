@@ -31,6 +31,7 @@
       fetchpriority="high"
     />
     <link rel="icon" href="./skyline.svg" />
+    <link rel="preload" as="image" href="./swing/atlas.webp" fetchpriority="low" />
     <script>
       if (
         location.origin === 'https://leeweir.github.io' &&
@@ -49,12 +50,12 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/swing-CRGoWqmX.js"></script>
+    <script type="module" crossorigin src="./assets/swing-Drn32XUf.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rui-map-BgeToGTf.js">
     <link rel="modulepreload" crossorigin href="./assets/three-C6hDw4jb.js">
     <link rel="modulepreload" crossorigin href="./assets/gltf-D42lzWnO.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-OnF19VgH.js">
-    <link rel="stylesheet" crossorigin href="./assets/swing-DLlZfJEx.css">
+    <link rel="stylesheet" crossorigin href="./assets/swing-EugwAHIm.css">
   </head>
   <body data-state="loading">
     <canvas id="city" aria-label="陆家嘴高空摆荡"></canvas>
@@ -162,6 +163,13 @@
       }
     </script>
     <main>
+      <button id="minimap" type="button" title="打开全城地图 G" aria-label="打开全城地图" aria-haspopup="dialog">
+        <canvas id="radar" aria-hidden="true"></canvas>
+        <span class="mapExpand"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6" /></svg
+        ></span>
+        <span id="mapGuide" hidden></span>
+      </button>
       <div id="gauge" aria-label="速度与高度">
         <svg viewBox="0 0 144 144" aria-hidden="true">
           <path id="ticks" d="M23 118A67 67 0 1 1 121 118" pathLength="100" />
@@ -208,8 +216,8 @@
         <button id="closeMenu" aria-label="关闭">×</button>
       </div>
       <div id="tabs">
-        <button data-tab="world">自由探索</button><button data-tab="race">城市挑战</button
-        ><button data-tab="help">操作指南</button>
+        <button data-tab="world">自由探索</button><button data-tab="atlas">全城地图</button
+        ><button data-tab="race">城市挑战</button><button data-tab="help">操作指南</button>
       </div>
       <section id="world">
         <h3>选择角色</h3>
@@ -225,7 +233,22 @@
         </div>
         <h3>换个起点</h3>
         <div id="locations"></div>
-        <div id="tip"><span>向北可探索瑞虹天地和和平公园。</span><button id="rescue">就近脱困</button></div>
+        <div id="tip"><span>点击小地图，可查看地标和标记方向。</span><button id="rescue">就近脱困</button></div>
+      </section>
+      <section id="atlas" hidden>
+        <div id="overview">
+          <canvas id="cityMap" aria-label="上海全城地图，北向上，橙色箭头为当前位置"></canvas>
+          <span class="mapKey"><i></i>你的位置</span>
+          <a href="./credits.txt" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>
+        </div>
+        <div class="mapPicker">
+          <div class="mapTitle"><strong>地标</strong><span id="mapFacing"></span></div>
+          <div id="destinations" aria-label="选择地标"></div>
+          <div class="mapActions">
+            <div id="mapSelected"></div>
+            <div><button id="mapTrack">标记方向</button><button id="mapJump">前往这里</button></div>
+          </div>
+        </div>
       </section>
       <section id="race" hidden>
         <p class="intro">每关 60 秒，沿着光环前进。穿过中心收集雪晶，连续收集可获得连击加分。</p>

@@ -6,7 +6,11 @@
 
 ## 自由探索
 
-地图宽 3.8 公里，南北长 6.35 公里。从[外滩钟楼](https://leeweir.github.io/snow-king-adventure/?start=bund)、[北外滩](https://leeweir.github.io/snow-king-adventure/?start=north)或[瑞虹天地](https://leeweir.github.io/snow-king-adventure/?start=ruihong)出发，也可以从明珠广场踏冰过江。暂停菜单里共有九个起点。
+地图宽 3.8 公里，南北长 6.35 公里。从[外滩钟楼](https://leeweir.github.io/snow-king-adventure/?start=bund)、[北外滩](https://leeweir.github.io/snow-king-adventure/?start=north)或[瑞虹天地](https://leeweir.github.io/snow-king-adventure/?start=ruihong)出发，也可以从明珠广场踏冰过江。暂停菜单里共有十二个起点。
+
+点右上角小地图或按 G 查看全城。地图上方为北，橙色箭头表示你的位置和朝向。选中地标后，「标记方向」会用黄线和距离指引你，「前往这里」会直接切到附近的起点。距离按水平直线计算。挑战时小地图指向下一目标，无法传送。
+
+从[和平公园上空](https://leeweir.github.io/snow-king-adventure/?start=heping)俯瞰湖面，或从[和平书院](https://leeweir.github.io/snow-king-adventure/?start=library)和[湖心亭](https://leeweir.github.io/snow-king-adventure/?start=lake)附近步行出发。
 
 接近地图边缘会提示距离，可以沿边走或转向。掉出地面或卡住时会在附近寻找安全落脚点，也可在暂停菜单中点「就近脱困」。城市挑战有单独的赛区限制，结束后点「自由探索」可留在当地继续玩。
 
@@ -22,6 +26,7 @@
 | 滑翔与精准落地 | 空中按住 F 滑翔或 Q 降落 | 按住滑翔或降落 |
 | 滑冰、雪球与冰柱 | 地面按住 F 滑冰、C 滚雪球，按 X 弹射 | 使用对应技能按钮 |
 | 挑战、重来与暂停 | T、R、Esc | 右上角按钮 |
+| 全城地图 | G | 点右上角小地图 |
 
 ## 成绩和访问统计
 
