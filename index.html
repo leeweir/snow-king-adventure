@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#122037" />
+    <title>雪王大冒险：飞跃上海</title>
+    <meta
+      name="description"
+      content="带雪王从陆家嘴高空起荡，穿越环球之窗，滑翔到明珠广场。电脑和手机都能玩的 3D 城市冒险。"
+    />
+    <meta property="og:title" content="雪王大冒险：飞跃上海" />
+    <meta property="og:image" content="https://leeweir.github.io/snow-king-adventure/swing/flight.webp" />
+    <meta property="og:url" content="https://leeweir.github.io/snow-king-adventure/" />
+    <link rel="preload" as="image" href="./swing/flight.webp" media="(aspect-ratio >= 9/8)" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="./swing/portrait.webp"
+      media="(aspect-ratio < 2/3)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./swing/tablet.webp"
+      media="(2/3 <= aspect-ratio < 9/8)"
+      fetchpriority="high"
+    />
+    <link rel="icon" href="./skyline.svg" />
+    <script>
+      if (
+        location.origin === 'https://leeweir.github.io' &&
+        ['/snow-king-adventure/', '/snow-king-adventure/index.html'].includes(location.pathname)
+      ) {
+        const tracker = document.createElement('script')
+        tracker.src = 'https://cloud.umami.is/script.js'
+        tracker.async = true
+        Object.assign(tracker.dataset, {
+          websiteId: 'b72a1b50-0b5a-4d61-a9f5-d3878d826048',
+          tag: 'snow-king-adventure',
+          domains: 'leeweir.github.io',
+          excludeSearch: 'true',
+          excludeHash: 'true',
+        })
+        document.head.append(tracker)
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/swing-BLRsiVyK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rui-map-BgeToGTf.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-C6hDw4jb.js">
+    <link rel="modulepreload" crossorigin href="./assets/gltf-D42lzWnO.js">
+    <link rel="modulepreload" crossorigin href="./assets/rapier-OnF19VgH.js">
+    <link rel="stylesheet" crossorigin href="./assets/swing-Ce_K_fLs.css">
+  </head>
+  <body data-state="loading">
+    <canvas id="city" aria-label="陆家嘴高空摆荡"></canvas>
+    <div id="shade"></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 66 58" aria-hidden="true">
+          <path fill="currentColor" d="M1 33 65 1 22 39l-8 16 1-17z" />
+          <path fill="#ff602a" d="m65 1-19 55-17-14-13 13 8-15z" />
+          <path fill="#ffbc63" d="m65 1-37 41-12 13 8-15z" />
+        </svg>
+        <h1>飞跃上海<small>SHANGHAI SWING</small></h1>
+      </div>
+      <nav>
+        <button id="cup" aria-label="城市挑战" title="城市挑战 T">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 4h12v4c0 6-3 8-6 8s-6-2-6-8zM6 6H2q0 6 6 6m10-6h4q0 6-6 6M12 16v4m-4 0h8" />
+          </svg>
+          <span>城市挑战</span>
+        </button>
+        <button id="inspect" aria-label="查看角色正面" title="查看角色正面 V" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="3.6" />
+            <path d="M6 17v-1a6 5 0 0 1 12 0v1M3 13c-5 7 13 10 18 4m-4 .4 4-.4-.4 3.7" />
+          </svg>
+        </button>
+        <button id="audio" title="静音 M" aria-label="静音" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path id="waves" d="M15.5 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+            <path id="muted" d="M16 9l6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="reset" title="回到起点 R" aria-label="回到起点">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.5 7M4 4v6h6" /></svg>
+        </button>
+        <button id="pause" title="暂停与操作说明 Esc" aria-label="暂停与操作说明">
+          <svg viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.6" /></svg>
+        </button>
+      </nav>
+    </header>
+    <div id="boot">
+      <span id="loadText">正在载入陆家嘴</span>
+      <div><i id="progress"></i></div>
+      <button id="reload" hidden>重新加载</button>
+    </div>
+    <section id="welcome" aria-labelledby="gameName" hidden>
+      <div class="launch">
+        <h2 id="gameName">
+          <svg class="coronet" viewBox="0 0 66 46" aria-hidden="true">
+            <path fill="currentColor" d="M5 13 21 24 32 5 44 24 61 13 54 37H12Z M13 40H53V45H13Z" />
+            <g fill="currentColor">
+              <circle cx="5" cy="12" r="5" />
+              <circle cx="32" cy="6" r="6" />
+              <circle cx="61" cy="12" r="5" />
+            </g>
+          </svg>
+          雪王大冒险
+          <span>飞跃上海</span>
+        </h2>
+        <div class="launchActions">
+          <button id="playNow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="3"
+                d="M6 4 20 12 6 20Z"
+              />
+            </svg>
+            开始游戏
+          </button>
+          <button id="raceNow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4h12v4c0 6-3 8-6 8s-6-2-6-8zM6 6H2q0 6 6 6m10-6h4q0 6-6 6M12 16v4m-4 0h8" />
+            </svg>
+            城市挑战
+          </button>
+          <button id="exploreNow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="m16 8-2.5 5.5L8 16l2.5-5.5z" />
+            </svg>
+            自由探索
+          </button>
+        </div>
+      </div>
+      <footer>
+        非官方同人作品　·　<a href="./credits.txt" target="_blank" rel="noopener"
+          >© OpenStreetMap 贡献者与制作名单</a
+        >
+      </footer>
+    </section>
+    <script>
+      const params = new URLSearchParams(location.search)
+      if (
+        (!location.pathname.endsWith('/swing.html') || params.has('home')) &&
+        !params.has('start') &&
+        !params.has('race')
+      ) {
+        document.body.classList.add('covering')
+        document.getElementById('welcome').hidden = false
+        document.querySelector('.launch').append(document.getElementById('boot'))
+      }
+    </script>
+    <main>
+      <div id="gauge" aria-label="速度与高度">
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <path id="ticks" d="M23 118A67 67 0 1 1 121 118" pathLength="100" />
+          <path id="track" d="M30 112A58 58 0 1 1 114 112" pathLength="100" />
+          <path id="meter" d="M30 112A58 58 0 1 1 114 112" pathLength="100" />
+        </svg>
+        <strong id="speed">0</strong><small>KM/H</small>
+        <span
+          ><svg viewBox="0 0 16 16"><path d="m2 9 6-6 6 6m-12 5 6-6 6 6" /></svg><b id="height"></b> m</span
+        >
+      </div>
+      <div id="prompt">
+        <div class="start">
+          <span class="pointer"><i></i></span><span id="startText">按住左键或空格起荡</span>
+        </div>
+        <p id="guide">松手飞出，再按住接下一栋楼</p>
+      </div>
+      <div id="status"></div>
+      <div id="controls">
+        <span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 加速</span> <span><kbd>Shift</kbd> 俯冲</span
+        ><span><kbd>E</kbd> 空翻</span>
+      </div>
+      <div id="touch">
+        <button id="glide">滑翔</button><button id="aim">降落</button> <button id="pillar">冰柱</button
+        ><button id="dive">俯冲</button><button id="flip">空翻</button>
+      </div>
+      <div id="stick" role="group" aria-label="跑步与转向"><i></i></div>
+      <i id="steer"></i>
+      <section id="score" hidden>
+        <div class="clock">
+          <b id="timer"></b>
+          <div><strong id="course"></strong><small id="objective"></small></div>
+        </div>
+        <div id="trackbar"></div>
+        <div id="streak"><span id="count"></span><span id="bonus"></span></div>
+      </section>
+      <div id="bearing" hidden><i></i><b></b></div>
+      <div id="flash" hidden></div>
+      <div id="skillbar" hidden></div>
+    </main>
+    <dialog id="menu">
+      <div class="menuTitle">
+        <h2>暂停</h2>
+        <button id="closeMenu" aria-label="关闭">×</button>
+      </div>
+      <div id="tabs">
+        <button data-tab="world">自由探索</button><button data-tab="race">城市挑战</button
+        ><button data-tab="help">操作指南</button>
+      </div>
+      <section id="world">
+        <h3>选择角色</h3>
+        <div id="characters" aria-label="选择角色">
+          <button aria-pressed="true">雪王</button>
+          <button aria-pressed="false">雪兔信使</button>
+          <button aria-pressed="false">飞行信使</button>
+        </div>
+        <h3>城市时光</h3>
+        <div id="weather">
+          <button data-weather="day" aria-pressed="true">晴昼</button><button data-weather="sunset">黄昏</button>
+          <button data-weather="night">夜景</button><button data-weather="snow">飘雪</button>
+        </div>
+        <h3>换个起点</h3>
+        <div id="locations"></div>
+        <p id="tip">明珠广场右前方的冰淇淋驿站可以进去逛逛。</p>
+      </section>
+      <section id="race" hidden>
+        <p class="intro">每关 60 秒，沿着光环前进。穿过中心收集雪晶，连续收集可获得连击加分。</p>
+        <div id="courses"></div>
+      </section>
+      <section id="help" hidden><div id="bindings"></div></section>
+      <div class="menuActions">
+        <button id="home">回到首页</button>
+        <button id="resume" class="cta">继续</button>
+      </div>
+    </dialog>
+    <dialog id="result">
+      <div id="award"></div>
+      <h2 id="outcome"></h2>
+      <p id="review"></p>
+      <div id="stats"></div>
+      <div id="personal"></div>
+      <button class="cta" id="retry">再试一次</button>
+      <div class="options">
+        <button id="returnFree">自由探索</button><button id="more">选择挑战</button
+        ><button id="next">下一关</button>
+      </div>
+    </dialog>
+  </body>
+</html>
