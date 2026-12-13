@@ -4,6 +4,8 @@
 
 带雪王在上海陆家嘴的三座高楼间摆荡，沿明珠广场的天桥滑冰，或参加五项城市挑战。电脑和手机都能玩，浏览器需要支持 WebGL 2。
 
+触屏设备默认使用[轻量画质](https://leeweir.github.io/snow-king-adventure/?quality=lite)，保留全城探索和挑战，简化远景、树木、人群和部分贴图。也可打开[完整画质](https://leeweir.github.io/snow-king-adventure/?quality=full)。加载时会显示城市下载进度。网络中断后会自动重试一次，仍未恢复时可点「重新加载」。
+
 ## 自由探索
 
 地图宽 3.8 公里，南北长 6.35 公里。从[外滩钟楼](https://leeweir.github.io/snow-king-adventure/?start=bund)、[北外滩](https://leeweir.github.io/snow-king-adventure/?start=north)或[瑞虹天地](https://leeweir.github.io/snow-king-adventure/?start=ruihong)出发，也可以从明珠广场踏冰过江。暂停菜单里共有十二个起点。

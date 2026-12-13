@@ -31,7 +31,6 @@
       fetchpriority="high"
     />
     <link rel="icon" href="./skyline.svg" />
-    <link rel="preload" as="image" href="./swing/atlas.webp" fetchpriority="low" />
     <script>
       if (
         location.origin === 'https://leeweir.github.io' &&
@@ -50,12 +49,12 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/swing-Drn32XUf.js"></script>
+    <script type="module" crossorigin src="./assets/swing-ClGH6mMY.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rui-map-BgeToGTf.js">
     <link rel="modulepreload" crossorigin href="./assets/three-C6hDw4jb.js">
     <link rel="modulepreload" crossorigin href="./assets/gltf-D42lzWnO.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-OnF19VgH.js">
-    <link rel="stylesheet" crossorigin href="./assets/swing-EugwAHIm.css">
+    <link rel="stylesheet" crossorigin href="./assets/swing-B63-Hyoo.css">
   </head>
   <body data-state="loading">
     <canvas id="city" aria-label="陆家嘴高空摆荡"></canvas>
@@ -97,11 +96,55 @@
         </button>
       </nav>
     </header>
-    <div id="boot">
-      <span id="loadText">正在载入陆家嘴</span>
+    <div id="boot" role="status">
+      <span id="loadText">正在加载游戏引擎</span>
       <div><i id="progress"></i></div>
       <button id="reload" hidden>重新加载</button>
     </div>
+    <script>
+      // A failed module or an older browser can prevent main.js from ever
+      // running. Keep recovery independent of the 3D engine and its imports.
+      ;(() => {
+        const boot = document.getElementById('boot')
+        const message = document.getElementById('loadText')
+        const button = document.getElementById('reload')
+        button.onclick = () => {
+          const url = new URL(location.href)
+          url.searchParams.set('retry', Date.now().toString(36))
+          location.replace(url.href)
+        }
+        let timeout
+        const watch = () => {
+          clearTimeout(timeout)
+          if (document.body.dataset.state !== 'loading') {
+            observer.disconnect()
+            window.removeEventListener('error', scriptError, true)
+            return
+          }
+          if (boot.dataset.failed) return
+          button.hidden = true
+          timeout = setTimeout(() => {
+            button.hidden = false
+            if (!boot.dataset.started) {
+              message.textContent = '引擎加载较慢，可等待或重试'
+              observer.takeRecords()
+            }
+          }, 15000)
+        }
+        function scriptError(event) {
+          if (event.target?.type !== 'module' && !(event.target === window && !boot.dataset.started)) return
+          clearTimeout(timeout)
+          boot.dataset.failed = 'true'
+          message.textContent = '游戏引擎未能加载，请重试'
+          button.hidden = false
+        }
+        const observer = new MutationObserver(watch)
+        observer.observe(message, {childList:true})
+        observer.observe(document.body, {attributes:true, attributeFilter:['data-state']})
+        window.addEventListener('error', scriptError, true)
+        watch()
+      })()
+    </script>
     <section id="welcome" aria-labelledby="gameName" hidden>
       <div class="launch">
         <h2 id="gameName">
