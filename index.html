@@ -49,12 +49,12 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/swing-ClGH6mMY.js"></script>
+    <script type="module" crossorigin src="./assets/swing-BG0bDn2k.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rui-map-BgeToGTf.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-C6hDw4jb.js">
-    <link rel="modulepreload" crossorigin href="./assets/gltf-D42lzWnO.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-zslPUMCO.js">
+    <link rel="modulepreload" crossorigin href="./assets/gltf-CLk2hkQG.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-OnF19VgH.js">
-    <link rel="stylesheet" crossorigin href="./assets/swing-B63-Hyoo.css">
+    <link rel="stylesheet" crossorigin href="./assets/swing-DLHtvJVd.css">
   </head>
   <body data-state="loading">
     <canvas id="city" aria-label="陆家嘴高空摆荡"></canvas>
@@ -231,6 +231,8 @@
         <p id="guide">松手飞出，再按住接下一栋楼</p>
       </div>
       <div id="status"></div>
+      <div id="discoveries" hidden role="status"></div>
+      <div id="styleScore" hidden><b></b><span></span></div>
       <div id="controls">
         <span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 加速</span> <span><kbd>Shift</kbd> 俯冲</span
         ><span><kbd>E</kbd> 空翻</span>
@@ -276,6 +278,13 @@
         </div>
         <h3>换个起点</h3>
         <div id="locations"></div>
+        <div class="preferences">
+          <h3>画质</h3>
+          <div id="graphics" aria-label="画质" role="group">
+            <button data-level="low">流畅</button><button data-level="balanced">均衡</button><button data-level="high">高清</button>
+          </div>
+          <button id="music" aria-pressed="true" aria-label="背景音乐">♫ 音乐开</button>
+        </div>
         <div id="tip"><span>点击小地图，可查看地标和标记方向。</span><button id="rescue">就近脱困</button></div>
       </section>
       <section id="atlas" hidden>
@@ -294,10 +303,12 @@
         </div>
       </section>
       <section id="race" hidden>
-        <p class="intro">每关 60 秒，沿着光环前进。穿过中心收集雪晶，连续收集可获得连击加分。</p>
+        <p class="intro">每关限时 60 秒。穿过光环中心收集雪晶，跟随提示切换动作，争取三星。</p>
         <div id="courses"></div>
       </section>
-      <section id="help" hidden><div id="bindings"></div></section>
+      <section id="help" hidden>
+        <p class="intro">自由探索时，打开地图找冰淇淋、打卡地标。5 秒内接连完成完美松绳、空翻、蹬墙、贴地飞行或穿过环球之窗，特技得分可叠加至 5 倍。</p>
+        <div id="bindings"></div></section>
       <div class="menuActions">
         <button id="home">回到首页</button>
         <button id="resume" class="cta">继续</button>
